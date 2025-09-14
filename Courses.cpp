@@ -1,6 +1,4 @@
 #include "Courses.h"
-#include <filesystem>
-namespace fs = std::filesystem;  // optional, but convenient
 
 
 
@@ -46,6 +44,27 @@ void Courses::addPercentage() {
 
 }
 void Courses::createFichier()const {
-	namespace fs = std::filesystem;
-}
+	
+		namespace fs = std::filesystem;
+
+		// Main course folder
+		fs::path coursePath = courseName;
+		if (!fs::exists(coursePath)) {
+			fs::create_directory(coursePath);
+			std::cout << "Created folder: " << coursePath << "\n";
+		}
+		else {
+			std::cout << "Folder already exists: " << coursePath << "\n";
+		}
+
+		// Subfolders for each chapter
+		for (int i = 1; i <= nChapters; ++i) {
+			fs::path chapterPath = coursePath / ("Chapter " + std::to_string(i));
+			if (!fs::exists(chapterPath)) {
+				fs::create_directory(chapterPath);
+				std::cout << "Created folder: " << chapterPath << "\n";
+			}
+		}
+	}
+
 
